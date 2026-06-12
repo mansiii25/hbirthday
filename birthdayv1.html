@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎞️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;1,400&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f2ead8;
+    --warm-dark: #1a1208;
+    --sepia: #8b6b3d;
+    --light-sepia: #c9a96e;
+    --grain-opacity: 0.04;
+    --vignette: radial-gradient(ellipse at center, transparent 50%, rgba(10,5,0,0.7) 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0e0a04;
+    color: var(--cream);
+    font-family: 'EB Garamond', serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* Film grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+  }
+
+  /* Film strip top/bottom */
+  .film-strip {
+    position: fixed;
+    left: 0; right: 0;
+    height: 36px;
+    background: #0a0700;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .film-strip.top { top: 0; border-bottom: 2px solid #2a1f0a; }
+  .film-strip.bottom { bottom: 0; border-top: 2px solid #2a1f0a; }
+  .film-hole {
+    width: 18px; height: 22px;
+    border: 2px solid #3a2c10;
+    border-radius: 3px;
+    flex-shrink: 0;
+    background: #150f03;
+  }
+  .film-strip-text {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    color: #4a3820;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin: 0 8px;
+  }
+
+  /* Main sections */
+  main { padding-top: 36px; padding-bottom: 36px; }
+
+  /* Hero section */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 80px 24px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--vignette);
+    pointer-events: none;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 40%, #2d1f08 0%, #0e0a04 100%);
+  }
+
+  .film-frame-deco {
+    position: absolute;
+    top: 60px; left: 40px; right: 40px; bottom: 40px;
+    border: 1px solid rgba(201, 169, 110, 0.15);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .film-frame-deco::before, .film-frame-deco::after {
+    content: '✦';
+    position: absolute;
+    font-size: 10px;
+    color: rgba(201, 169, 110, 0.3);
+  }
+  .film-frame-deco::before { top: -6px; left: -6px; }
+  .film-frame-deco::after { bottom: -6px; right: -6px; }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .frame-number {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    color: var(--light-sepia);
+    letter-spacing: 4px;
+    opacity: 0.6;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--cream);
+    text-shadow: 0 0 80px rgba(201, 169, 110, 0.2);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--light-sepia);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    font-style: italic;
+    color: var(--light-sepia);
+    margin-bottom: 32px;
+    opacity: 0.9;
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(242, 234, 216, 0.4);
+    font-family: 'Courier Prime', monospace;
+    margin-bottom: 48px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.4;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  .scroll-hint span {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--light-sepia);
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--light-sepia), transparent);
+  }
+
+  @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:0.7} }
+
+  /* Section label shared */
+  .section-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--sepia);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0.7;
+  }
+
+  /* __ REASONS TICKER __ */
+  .reasons-section {
+    padding: 0;
+    background: #090602;
+    border-top: 1px solid rgba(201,169,110,0.08);
+    border-bottom: 1px solid rgba(201,169,110,0.08);
+    overflow: hidden;
+    position: relative;
+  }
+  .reasons-header {
+    text-align: center;
+    padding: 64px 24px 0;
+  }
+  .reasons-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .reasons-title em { font-style: italic; color: var(--light-sepia); }
+  .reasons-subtitle {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--sepia);
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 48px;
+  }
+  .ticker-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 0 64px;
+  }
+  .ticker-row {
+    display: flex;
+    overflow: hidden;
+    border-top: 1px solid rgba(201,169,110,0.07);
+    padding: 14px 0;
+  }
+  .ticker-row:last-child { border-bottom: 1px solid rgba(201,169,110,0.07); }
+  .ticker-track {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker-left 28s linear infinite;
+  }
+  .ticker-row.reverse .ticker-track { animation: ticker-right 32s linear infinite; }
+  .ticker-row.slow .ticker-track { animation-duration: 40s; }
+  @keyframes ticker-left  { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  @keyframes ticker-right { from{transform:translateX(-50%)} to{transform:translateX(0)} }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 28px;
+    flex-shrink: 0;
+  }
+  .ticker-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: var(--cream);
+    opacity: 0.75;
+    white-space: nowrap;
+  }
+  .ticker-text.bold-item {
+    opacity: 1;
+    color: var(--light-sepia);
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 1px;
+  }
+  .ticker-dot {
+    width: 4px; height: 4px;
+    background: rgba(201,169,110,0.3);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .reasons-section::before,
+  .reasons-section::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .reasons-section::before { left:0; background:linear-gradient(to right,#090602,transparent); }
+  .reasons-section::after  { right:0; background:linear-gradient(to left,#090602,transparent); }
+
+  /* Photo gallery */
+  .gallery-section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .gallery-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .gallery-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  /* Film strip gallery */
+  .film-reel {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .film-row {
+    display: flex;
+    gap: 4px;
+    align-items: stretch;
+    position: relative;
+  }
+  .film-row::before, .film-row::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 28px;
+    background: #0a0700;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+  }
+  .film-row::before { left: 0; border-right: 2px solid #1a1208; }
+  .film-row::after { right: 0; border-left: 2px solid #1a1208; }
+
+  .film-frame {
+    flex: 1;
+    aspect-ratio: 4/3;
+    background: #1a1208;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .film-frame:hover { transform: scale(1.03); z-index: 10; }
+
+  .film-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(20%) contrast(1.1) brightness(0.9);
+    transition: filter 0.4s ease;
+  }
+  .film-frame:hover img { filter: sepia(0%) contrast(1.05) brightness(1); }
+
+  .film-frame .placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .film-frame .placeholder svg {
+    opacity: 0.2;
+    width: 28px;
+    height: 28px;
+    color: var(--light-sepia);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .film-frame .placeholder span {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    color: var(--sepia);
+    letter-spacing: 2px;
+    opacity: 0.5;
+  }
+  .film-frame input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 5;
+  }
+
+  .frame-caption {
+    margin-top: 6px;
+    text-align: center;
+  }
+  .frame-caption input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    color: var(--sepia);
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    text-align: center;
+    width: 100%;
+    padding: 4px 0;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .frame-caption input::placeholder { color: rgba(139,107,61,0.4); }
+  .frame-caption input:focus { border-bottom-color: rgba(201,169,110,0.5); }
+
+  /* Message section */
+  .message-section {
+    padding: 80px 24px;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .letter-wrap {
+    background: rgba(242,234,216,0.03);
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 48px 40px;
+    position: relative;
+  }
+
+  .letter-wrap::before {
+    content: '"';
+    position: absolute;
+    top: 16px; left: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: rgba(201,169,110,0.1);
+    line-height: 1;
+  }
+
+  .message-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.9;
+    color: rgba(242,234,216,0.75);
+    position: relative;
+    z-index: 1;
+  }
+
+  .message-edit {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: rgba(242,234,216,0.75);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.9;
+    text-align: center;
+    resize: none;
+    outline: none;
+    min-height: 160px;
+  }
+
+  .message-edit::placeholder { color: rgba(201,169,110,0.25); }
+
+  .signature {
+    margin-top: 32px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--light-sepia);
+    font-size: 1.1rem;
+    opacity: 0.7;
+  }
+
+  /* Edit name inputs */
+  .editable-name {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(201,169,110,0.3);
+    color: inherit;
+    font: inherit;
+    outline: none;
+    text-align: center;
+    width: auto;
+    min-width: 120px;
+    max-width: 300px;
+  }
+  .editable-name::placeholder { color: rgba(201,169,110,0.3); }
+
+  /* Closing reel */
+  .closing {
+    padding: 80px 24px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(201,169,110,0.08);
+  }
+
+  .closing p {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: rgba(139,107,61,0.4);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .year-stamp {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: rgba(201,169,110,0.06);
+    font-weight: 700;
+    letter-spacing: -4px;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,7,2,0.95);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    box-shadow: 0 0 80px rgba(0,0,0,0.8);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 60px; right: 32px;
+    color: var(--sepia);
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    opacity: 0.6;
+  }
+
+  /* Animations */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    .film-row { gap: 2px; }
+    .film-row::before, .film-row::after { width: 18px; }
+    .letter-wrap { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Film strip top -->
+<div class="film-strip top" id="topStrip"></div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close">✕ close</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="film-frame-deco"></div>
+    <div class="hero-content">
+      <p class="frame-number">♦ FRAME 001 ♦ &nbsp; A FILM FOR &nbsp; ♦ ♦</p>
+      <h1>Happy<br><em>Birthday,</em></h1>
+      <p class="hero-name">
+        <input class="editable-name" id="heroName" type="text" placeholder="Shraddha ♥" maxlength="30">
+      </p>
+      <p class="hero-tagline">a celebration of you</p>
+    </div>
+    <div class="scroll-hint">
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- REASONS TICKER -->
+  <section class="reasons-section fade-in">
+    <div class="reasons-header">
+      <p class="section-label">♦ reasons i love you ♦</p>
+      <h2 class="reasons-title">all the things that make you<br><em>you</em></h2>
+      <p class="reasons-subtitle">a never-ending list</p>
+    </div>
+    <div class="ticker-wrap" id="tickerWrap"></div>
+  </section>
+
+  <!-- PHOTO GALLERY -->
+  <section class="gallery-section fade-in">
+    <div class="gallery-header">
+      <p class="section-label">♦ the reel ♦</p>
+      <h2>Our <em style="font-style:italic;color:var(--light-sepia)">memories</em></h2>
+    </div>
+
+    <div class="film-reel" id="filmReel"></div>
+  </section>
+
+  <!-- MESSAGE -->
+  <section class="message-section fade-in">
+    <p class="section-label">♦ a note ♦</p>
+    <div class="letter-wrap">
+      <textarea class="message-edit" id="messageText" placeholder="You deserve every good thing the world has. Today and always. Happy birthday to my You ♥"></textarea>
+      <div class="signature">
+        — with love, <input class="editable-name" type="text" placeholder="Mansi" style="font-style:italic;color:var(--light-sepia);" maxlength="30">
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing fade-in">
+    <p>end of reel</p>
+    <div class="year-stamp" id="yearStamp"></div>
+    <p style="margin-top:0;">♦ &nbsp; made with love &nbsp; ♦</p>
+  </section>
+
+</main>
+
+<!-- Film strip bottom -->
+<div class="film-strip bottom" id="bottomStrip"></div>
+
+<script>
+// Year stamp
+document.getElementById('yearStamp').textContent = new Date().getFullYear();
+
+// Generate film strip holes
+function makeStrip(el) {
+  const w = window.innerWidth;
+  let html = '';
+  let count = Math.floor(w / 32) + 2;
+  for(let i=0;i<count;i++) {
+    if(i===Math.floor(count/2)) html += '<span class="film-strip-text">KODAK 5219 · ISO 500 · BIRTHDAY EDITION</span>';
+    html += '<div class="film-hole"></div>';
+  }
+  el.innerHTML = html;
+}
+makeStrip(document.getElementById('topStrip'));
+makeStrip(document.getElementById('bottomStrip'));
+
+// Build reasons ticker
+const tickerWrap = document.getElementById('tickerWrap');
+const rows = [
+  {
+    items: ['your laugh fills every room','you make everything better','the way you always show up','your kindness is rare','you feel like home','the way you care so deeply','your laugh fills every room','you make everything better','the way you always show up','your kindness is rare','you feel like home','the way you care so deeply'],
+    bold: false, reverse: false, slow: false
+  },
+  {
+    items: ['GENUINE','MAGNETIC','IRREPLACEABLE','RADIANT','ONE OF A KIND','EXTRAORDINARY','GENUINE','MAGNETIC','IRREPLACEABLE','RADIANT','ONE OF A KIND','EXTRAORDINARY'],
+    bold: true, reverse: true, slow: false
+  },
+  {
+    items: ['you remember the little things','your hugs fix everything','the way you listen','you always know what to say','you make ordinary days golden','being around you feels easy','you remember the little things','your hugs fix everything','the way you listen','you always know what to say','you make ordinary days golden','being around you feels easy'],
+    bold: false, reverse: false, slow: true
+  },
+];
+
+rows.forEach(row => {
+  const rowEl = document.createElement('div');
+  rowEl.className = 'ticker-row' + (row.reverse ? ' reverse' : '') + (row.slow ? ' slow' : '');
+  const track = document.createElement('div');
+  track.className = 'ticker-track';
+  row.items.forEach(text => {
+    const item = document.createElement('span');
+    item.className = 'ticker-item';
+    const t = document.createElement('span');
+    t.className = 'ticker-text' + (row.bold ? ' bold-item' : '');
+    t.textContent = text;
+    const dot = document.createElement('span');
+    dot.className = 'ticker-dot';
+    item.appendChild(t);
+    item.appendChild(dot);
+    track.appendChild(item);
+  });
+  rowEl.appendChild(track);
+  tickerWrap.appendChild(rowEl);
+});
+
+// ╔══════════════════════════════════════════════════════════════════╗
+// ║  STEP 1 — put ALL your photos in the SAME folder as this file   ║
+// ║  STEP 2 — just change the image names below (keep the quotes)   ║
+// ║  STEP 3 — change captions to anything you like                  ║
+// ║  Leave an image name as "" to show an empty frame               ║
+// ╚══════════════════════════════════════════════════════════════════╝
+
+const photos = [
+  // ── ROW 1 ──────────────────────────────────
+  { img: "img 1.jpeg",  caption: "first memory"     },
+  { img: "img 3.jpeg",  caption: "always laughing"  },
+  { img: "img 6.jpeg",  caption: "adventures"       },
+  { img: "img 4.jpeg",  caption: "the best day"     },
+  // ── ROW 2 ──────────────────────────────────
+  { img: "img 5.jpeg",  caption: "remember this?"   },
+  { img: "img 7.jpeg",  caption: "our chaos"        },
+  { img: "img 9.jpeg",  caption: "forever grateful" },
+  { img: "img 10.jpeg",  caption: "golden hour"      },
+  // ── ROW 3 ──────────────────────────────────
+  { img: "img 2.jpeg",  caption: "us always"        },
+  { img: "img 8.jpeg", caption: "silly moments"    },
+  { img: "img 12.jpeg", caption: "this one tho"     },
+  { img: "img 11.jpeg", caption: "✦"         },
+];
+// ───────────────────────────────────────────────────────────────────────────
+
+const reel = document.getElementById('filmReel');
+
+for(let row=0; row<3; row++) {
+  const rowEl = document.createElement('div');
+  rowEl.className = 'film-row';
+  for(let col=0; col<4; col++) {
+    const idx = row*4+col;
+    const photo = photos[idx];
+    const frameWrap = document.createElement('div');
+    frameWrap.style.flex = '1';
+
+    const frame = document.createElement('div');
+    frame.className = 'film-frame';
+
+    if(photo.img) {
+      const img = document.createElement('img');
+      img.src = photo.img;
+      img.alt = photo.caption;
+      img.addEventListener('click', function(ev) {
+        ev.stopPropagation();
+        openLightbox(photo.img);
+      });
+      frame.appendChild(img);
+    } else {
+      const ph = document.createElement('div');
+      ph.className = 'placeholder';
+      ph.innerHTML = `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>no photo</span>`;
+      frame.appendChild(ph);
+    }
+
+    const caption = document.createElement('div');
+    caption.className = 'frame-caption';
+    const capLabel = document.createElement('p');
+    capLabel.style.cssText = 'font-family:"EB Garamond",serif;font-style:italic;font-size:13px;text-align:center;color:var(--sepia);padding:4px 0;opacity:0.8;';
+    capLabel.textContent = photo.caption;
+    caption.appendChild(capLabel);
+
+    frameWrap.appendChild(frame);
+    frameWrap.appendChild(caption);
+    rowEl.appendChild(frameWrap);
+  }
+  reel.appendChild(rowEl);
+}
+
+// Lightbox
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.getElementById('lightbox').addEventListener('click', function() {
+  this.classList.remove('open');
+});
+
+// Scroll fade-in
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// Hero name syncs to message
+document.getElementById('heroName').addEventListener('input', function() {
+  document.title = 'Happy Birthday, ' + (this.value || '🎞️');
+});
+</script>
+</body>
+</html>
